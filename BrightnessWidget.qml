@@ -9,7 +9,6 @@ Item {
   required property var screenSettings
 
   property var dim: false
-  property var readyInner: true
 
   height: root.screenSettings.barHeight
   implicitWidth: twrap.implicitWidth
@@ -20,27 +19,16 @@ Item {
     cursorShape: Qt.PointingHandCursor
     hoverEnabled: true
     onClicked: (e) => {
-      if (readyInner) {
-        readyInner = false
-        if (dim) {
-          dim = false
-          set(0, 80, () => {
-            set(1, 100, () => {
-              set(2, 70, () => {
-                readyInner = true
-              })
-            })
-          })
-        } else {
-          dim = true
-          set(0, 1, () => {
-            set(1, 1, () => {
-              set(2, 1, () => {
-                readyInner = true
-              })
-            })
-          })
-        }
+      if (dim) {
+        dim = false
+        set(0, 80)
+        set(1, 100)
+        set(2, 70)
+      } else {
+        dim = true
+        set(0, 1)
+        set(1, 1)
+        set(2, 1)
       }
     }
   }
@@ -56,11 +44,9 @@ Item {
       id: text
       text: {
         if (ready) {
-          let text = readyInner ? "B" : "X"
-          text += dim ? "D" : "B"
-          return text
+          return "B" + (dim ? "D" : "B")
         } else {
-          return "XX"
+          return "BX"
         }
       }
 

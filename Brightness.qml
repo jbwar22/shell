@@ -35,12 +35,32 @@ Scope {
     }
   }
 
-  function runSet(index, value, callback): void {
-    if (!ddcutil_running) {
-      ddcutil_running = true
-      set10.command = [ "ddcutil", "-d", capable_monitors[index].display, "setvcp", "10", value ]
-      set10.callback = callback ? callback : (() => {})
-      set10.running = true
+  property bool setLoopRunning: false
+  function runSetLoop(cont): void {
+    if (!cont && setLoopRunning) return
+    setLoopRunning = true
+    let found = false
+    for (let monitor of capable_monitors) {
+      if (monitor.brightness != monitor.brightnessDesired) {
+        let desired = monitor.brightnessDesired
+        found = true
+        ddcutil_running = true
+        set10.command = [ "ddcutil", "-d", monitor.display, "setvcp", "10", desired ]
+        set10.callback = () => {
+          monitor.brightness = desired
+          runSetLoop(true)
+        }
+        set10.running = true
+        break
+      }
+    }
+    if (!found) setLoopRunning = false
+  }
+
+  function set(index, value): void {
+    if (ready) {
+      capable_monitors[index].brightnessDesired = value
+      runSetLoop()
     }
   }
 
@@ -99,7 +119,7 @@ Scope {
           cap_index = 0
           runCap()
         } else {
-          ready = true
+          runSetLoop()
         }
       }
     }
@@ -124,6 +144,7 @@ Scope {
               model: detected_monitors[cap_index].model,
               serial: detected_monitors[cap_index].serial,
               brightness: 0,
+              brightnessDesired: null,
               brightnessMax: 1,
             })
             index = capable_monitors.length - 1
@@ -144,7 +165,10 @@ Scope {
 
         if (capable) {
           console.log('Brightness: monitor ' + cap_index + ' (' + capable_monitors[index].model + ') is capable')
-          runGet(index, next)
+          runGet(index, (cur) => {
+            capable_monitors[get_index].brightnessDesired = cur
+            next()
+          })
         } else {
           next()
         }
@@ -171,7 +195,7 @@ Scope {
         capable_monitors[get_index].brightness = cur
         capable_monitors[get_index].brightnessMax = max
         ddcutil_running = false
-        get10.callback()
+        get10.callback(cur, max)
       }
     }
   }

@@ -128,7 +128,7 @@ Scope {
 
             BrightnessWidget {
               screenSettings: screenSettings
-              set: brightnessSource.runSet
+              set: brightnessSource.set
               ready: brightnessSource.ready
             }
 
