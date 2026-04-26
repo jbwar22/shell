@@ -15,6 +15,7 @@ Scope {
   Title { id: titleSource }
   Rootfs { id: rootfsSource }
   Volume { id: volumeSource }
+  Brightness { id: brightnessSource }
   Ipc {
     volumeControls: volumeSource.controls
   }
@@ -124,6 +125,12 @@ Scope {
             id: right_widgets
             Layout.fillHeight: true
             spacing: screenSettings.wgap
+
+            BrightnessWidget {
+              screenSettings: screenSettings
+              set: brightnessSource.runSet
+              ready: brightnessSource.ready
+            }
 
             VolumeWidget {
               controls: volumeSource.controls
