@@ -1,16 +1,18 @@
+import Quickshell
 import QtQuick
 import QtQuick.Layouts
 
 Item {
   id: outer
-  required property var screenSettings
+  readonly property ScreenSettingsData screenSettings: ScreenSettings.get(QsWindow.window?.screen)
+
   required property var fracs
   property var barcolor: "#FFFFFF"
 
   property var barwidth: screenSettings.wvwidth
   property var fracsa: JSON.parse(fracs || [])
 
-  width: barwidth * fracsa.length
+  implicitWidth: barwidth * fracsa.length
 
   // bar
   Repeater {

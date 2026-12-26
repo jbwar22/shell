@@ -1,21 +1,21 @@
+import Quickshell
 import Quickshell.I3
 import QtQuick
 import QtQuick.Layouts
 
 RowLayout {
-  required property var screenSettings
-  required property var screen
-
   id: root
+  readonly property var screen: QsWindow.window?.screen
+  readonly property ScreenSettingsData screenSettings: ScreenSettings.get(root.screen)
 
   spacing: 0
 
-  height: screenSettings.barHeight
+  implicitHeight: screenSettings.barHeight
 
   Repeater {
     id: workspace_repeater
 
-    property var workspaces: I3.workspaces.values.filter(w => w.monitor.name == screen.name)
+    property var workspaces: I3.workspaces.values.filter(w => w.monitor.name == screen?.name)
 
     model: workspaces.length
 

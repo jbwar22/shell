@@ -4,13 +4,14 @@ import QtQuick
 
 Item {
   id: root
+  property ScreenSettingsData screenSettings: ScreenSettings.get(QsWindow.window?.screen)
+
   property var set: Brightness.set
   property bool ready: Brightness.ready
-  required property var screenSettings
 
   property var dim: false
 
-  height: root.screenSettings.barHeight
+  implicitHeight: root.screenSettings.barHeight
   implicitWidth: twrap.implicitWidth
 
   MouseArea {

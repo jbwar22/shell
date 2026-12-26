@@ -5,11 +5,11 @@ import QtQuick
 
 Item {
   id: root
-  required property var screenSettings
+  readonly property ScreenSettingsData screenSettings: ScreenSettings.get(QsWindow.window?.screen)
 
   property var controls: Volume.controls
 
-  height: root.screenSettings.barHeight
+  implicitHeight: root.screenSettings.barHeight
   implicitWidth: twrap.implicitWidth
 
   MouseArea {

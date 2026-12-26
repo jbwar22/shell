@@ -1,15 +1,16 @@
+import Quickshell
 import QtQuick
 
 Item {
-  id: outer
+  id: root
   required property var label
-  required property var screenSettings
+  readonly property ScreenSettingsData screenSettings: ScreenSettings.get(QsWindow.window?.screen)
 
   property int extraWidth: 0
 
   required default property Item child
 
-  height: screenSettings.barHeight
+  implicitHeight: root.screenSettings.barHeight
   implicitWidth: bwrap.implicitWidth + extraWidth
 
   Item {
@@ -17,19 +18,19 @@ Item {
     implicitHeight: text.implicitHeight
 
     property var tw: Math.ceil(text.implicitWidth)
-    implicitWidth: tw + 8 + outer.child.width
-    width: parent.width - outer.extraWidth
+    implicitWidth: tw + 8 + root.child.width
+    width: parent.width - root.extraWidth
 
-    y: parent.height - height - screenSettings.baseline
+    y: parent.height - height - root.screenSettings.baseline
 
     Item {
-      implicitWidth: outer.child.implicitWidth
-      height: screenSettings.wbarHeight
+      implicitWidth: root.child.implicitWidth
+      height: root.screenSettings.wbarHeight
       x: bwrap.tw + 4
-      y: parent.height - height - screenSettings.wbarBase
+      y: parent.height - height - root.screenSettings.wbarBase
 
-      children: outer.child
-      Binding { outer.child.height: screenSettings.wbarHeight }
+      children: root.child
+      Binding { root.child.height: root.screenSettings.wbarHeight }
     }
 
     // label
@@ -40,7 +41,7 @@ Item {
 
       color: "#FFFFFF"
       font {
-        pixelSize: screenSettings.fontSize
+        pixelSize: root.screenSettings.fontSize
         family: "Noto Sans Mono"
       }
     }
@@ -48,10 +49,10 @@ Item {
     // left boundry
 
     Rectangle {
-      height: screenSettings.wbarHeight
+      height: root.screenSettings.wbarHeight
       width: 1
       x: bwrap.tw
-      y: parent.height - height - screenSettings.wbarBase
+      y: parent.height - height - root.screenSettings.wbarBase
       color: "#FFFFFF"
     }
 
@@ -59,7 +60,7 @@ Item {
       height: 1
       width: 3
       x: bwrap.tw
-      y: parent.height - height - screenSettings.wbarBase
+      y: parent.height - height - root.screenSettings.wbarBase
       color: "#FFFFFF"
     }
 
@@ -67,17 +68,17 @@ Item {
       height: 1
       width: 3
       x: bwrap.tw
-      y: parent.height - height - screenSettings.wbarBase - screenSettings.wbarHeight + 1
+      y: parent.height - height - root.screenSettings.wbarBase - root.screenSettings.wbarHeight + 1
       color: "#FFFFFF"
     }
 
     // right boundry
 
     Rectangle {
-      height: screenSettings.wbarHeight
+      height: root.screenSettings.wbarHeight
       width: 1
       x: bwrap.width - 1
-      y: parent.height - height - screenSettings.wbarBase
+      y: parent.height - height - root.screenSettings.wbarBase
       color: "#FFFFFF"
     }
 
@@ -85,7 +86,7 @@ Item {
       height: 1
       width: 3
       x: bwrap.width - 3
-      y: parent.height - height - screenSettings.wbarBase
+      y: parent.height - height - root.screenSettings.wbarBase
       color: "#FFFFFF"
     }
 
@@ -93,7 +94,7 @@ Item {
       height: 1
       width: 3
       x: bwrap.width - 3
-      y: parent.height - height - screenSettings.wbarBase - screenSettings.wbarHeight + 1
+      y: parent.height - height - root.screenSettings.wbarBase - root.screenSettings.wbarHeight + 1
       color: "#FFFFFF"
     }
   }

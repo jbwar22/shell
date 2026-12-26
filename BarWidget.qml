@@ -1,16 +1,18 @@
+import Quickshell
 import QtQuick
 import QtQuick.Layouts
 
 Item {
   id: outer
+  readonly property ScreenSettingsData screenSettings: ScreenSettings.get(QsWindow.window?.screen)
+
   required property var frac
   required property var barwidth
-  required property var screenSettings
   property var barcolor: "#FFFFFF"
 
   property var adjWidth: barwidth * screenSettings.wvwidth
 
-  width: adjWidth
+  implicitWidth: adjWidth
 
   Rectangle {
     height: parent.height

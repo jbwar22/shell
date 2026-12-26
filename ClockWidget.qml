@@ -1,9 +1,10 @@
+import Quickshell
 import QtQuick
 
 Item {
-  required property var screenSettings
+  readonly property ScreenSettingsData screenSettings: ScreenSettings.get(QsWindow.window?.screen)
 
-  height: screenSettings.barHeight
+  implicitHeight: screenSettings.barHeight
   implicitWidth: bwrap.implicitWidth
 
   // Rectangle {

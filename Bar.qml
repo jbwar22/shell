@@ -15,11 +15,7 @@ Scope {
 
     Scope {
       required property var modelData
-
-      ScreenSettings {
-        id: screenSettings
-        screen: modelData
-      }
+      readonly property ScreenSettingsData screenSettings: ScreenSettings.get(modelData)
 
       PanelWindow {
         id: barPanel
@@ -51,14 +47,9 @@ Scope {
             id: left_widgets
             Layout.fillHeight: true
 
-            Workspaces {
-              screenSettings: screenSettings
-              screen: barPanel.screen
-            }
+            Workspaces {}
 
-            ClockWidget {
-              screenSettings: screenSettings
-            }
+            ClockWidget {}
           }
 
           Item {
@@ -115,19 +106,13 @@ Scope {
             Layout.fillHeight: true
             spacing: screenSettings.wgap
 
-            BrightnessWidget {
-              screenSettings: screenSettings
-            }
+            BrightnessWidget {}
 
-            VolumeWidget {
-              screenSettings: screenSettings
-            }
+            VolumeWidget {}
 
             BarWrapWidget {
               label: "R"
-              screenSettings: screenSettings
               BarWidget {
-                screenSettings: screenSettings
                 frac: Rootfs.frac
                 barcolor: Rootfs.barcolor
                 barwidth: 4
@@ -136,32 +121,25 @@ Scope {
 
             BarWrapWidget {
               label: "C"
-              screenSettings: screenSettings
               VBarWidget {
-                screenSettings: screenSettings
                 fracs: Cpu.fracs
               }
             }
 
             BarWrapWidget {
               label: "M"
-              screenSettings: screenSettings
               MemBarWidget {
-                screenSettings: screenSettings
                 barwidth: 10
               }
             }
 
             Repeater {
               id: battery_repeater
-              property var foo: screenSettings // why?
               model: Battery.batteries.length
               BarWrapWidget {
                 required property int index
                 label: "B"
-                screenSettings: battery_repeater.foo
                 BarWidget {
-                  screenSettings: battery_repeater.foo
                   frac: Battery.batteries[index].frac
                   barcolor: Battery.batteries[index].barcolor
                   barwidth: 4

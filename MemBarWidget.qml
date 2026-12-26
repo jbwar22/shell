@@ -1,9 +1,11 @@
+import Quickshell
 import QtQuick
 import QtQuick.Layouts
 
 Item {
   id: outer
-  required property var screenSettings
+  readonly property ScreenSettingsData screenSettings: ScreenSettings.get(QsWindow.window?.screen)
+
   required property var barwidth
 
   property var adjWidth: barwidth * screenSettings.wvwidth
@@ -13,7 +15,7 @@ Item {
   property var bfrac: Memory.bfrac
   property var barcolor: Memory.barcolor
 
-  width: adjWidth
+  implicitWidth: adjWidth
 
   // swap (underneath)
   Rectangle {
