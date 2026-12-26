@@ -115,7 +115,7 @@ Scope {
 
         ddcutil_running = false
 
-        if (detected_monitors) {
+        if (detected_monitors && detected_monitors.length) {
           cap_index = 0
           runCap()
         } else {
