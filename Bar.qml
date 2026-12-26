@@ -106,9 +106,12 @@ Scope {
             Layout.fillHeight: true
             spacing: screenSettings.wgap
 
-            BrightnessWidget {}
-
             VolumeWidget {}
+
+            OptionalWidget {
+              active: Config.widgets.brightness.enable
+              sourceComponent: BrightnessWidget {}
+            }
 
             BarWrapWidget {
               label: "R"
