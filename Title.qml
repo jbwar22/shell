@@ -10,6 +10,9 @@ Scope {
     id: sway_title
     command: ["sh", "-c", "swaymsg -t get_tree | jq -r '.. | select(.focused? == true) | .name // empty'; swaymsg -t subscribe -m \"[\\\"window\\\",\\\"workspace\\\"]\" | jq 'select(.change == \"focus\" or .change == \"title\") | if has(\"container\") then (.container | select(.focused? == true) | .name) else \"\" end' -r --unbuffered"]
     running: true
+
+    onRunningChanged: if (!running) running = true
+
     stdout: SplitParser {
       onRead: data => {
         root.title = data.trim()

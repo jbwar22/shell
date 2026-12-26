@@ -11,6 +11,15 @@ Scope {
     id: df
     command: ["df", "/"]
     running: true
+
+    onRunningChanged: {
+      if (running) {
+        watchdog.start()
+      } else {
+        watchdog.stop()
+      }
+    }
+
     stdout: StdioCollector {
       onStreamFinished: {
         let lines = text.split('\n')
@@ -21,13 +30,25 @@ Scope {
         root.barcolor = root.frac > 0.8 ? '#FF0000' : '#FFFFFF'
       }
     }
-    Component.onCompleted: running = true
   }
+
   Timer {
     interval: 5000
     running: true
     repeat: true
     onTriggered: df.running = true
+  }
+
+  Timer {
+    id: watchdog
+    interval: 10000
+    repeat: false
+    onTriggered: {
+      if (df.running) {
+        console.warn("rootfs process timed out")
+        df.signal(9)
+      }
+    }
   }
 }
 

@@ -13,6 +13,15 @@ Scope {
     id: free
     command: ["cat", "/proc/meminfo"]
     running: true
+
+    onRunningChanged: {
+      if (running) {
+        watchdog.start()
+      } else {
+        watchdog.stop()
+      }
+    }
+
     stdout: StdioCollector {
       onStreamFinished: {
         let meminfo = {}
@@ -51,14 +60,29 @@ Scope {
 
       }
     }
-    Component.onCompleted: running = true
   }
 
   Timer {
     interval: 1000
     running: true
     repeat: true
-    onTriggered: free.running = true
+    onTriggered: {
+      if (!free.running) {
+        free.running = true
+      }
+    }
+  }
+
+  Timer {
+    id: watchdog
+    interval: 10000
+    repeat: false
+    onTriggered: {
+      if (free.running) {
+        console.warn("memory process timed out")
+        free.signal(9)
+      }
+    }
   }
 }
 

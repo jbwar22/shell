@@ -23,6 +23,9 @@ Scope {
     id: proc_stat
     command: ["mpstat", "-P", "ALL", "1", "1"]
     running: true
+
+    onRunningChanged: if (!running) running = true
+
     stdout: StdioCollector {
       onStreamFinished: {
         needs_fill = false
@@ -48,10 +51,8 @@ Scope {
         }
 
         root.fracs = JSON.stringify(fracsNew)
-        proc_stat.running = true
       }
     }
-    Component.onCompleted: running = true
   }
 }
 
