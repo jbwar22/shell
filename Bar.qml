@@ -8,17 +8,7 @@ Scope {
   id: root
   property string time
 
-  Time { id: timeSource }
-  Cpu { id: cpuSource }
-  Memory { id: memorySource }
-  Battery { id: batterySource }
-  Title { id: titleSource }
-  Rootfs { id: rootfsSource }
-  Volume { id: volumeSource }
-  Brightness { id: brightnessSource }
-  Ipc {
-    volumeControls: volumeSource.controls
-  }
+  Ipc {}
 
   Variants {
     model: Quickshell.screens
@@ -67,7 +57,6 @@ Scope {
             }
 
             ClockWidget {
-              time: timeSource.time
               screenSettings: screenSettings
             }
           }
@@ -104,7 +93,7 @@ Scope {
                 property var paddings: getPaddings()
                 color: "#FFF"
                 // text: "################################################################################################"
-                text: titleSource.title
+                text: Title.title
                 width: titlep.width
                 horizontalAlignment: contentWidth <= innerWidth ? Text.AlignHCenter : Text.AlignLeft
                 rightPadding: paddings.right
@@ -128,12 +117,9 @@ Scope {
 
             BrightnessWidget {
               screenSettings: screenSettings
-              set: brightnessSource.set
-              ready: brightnessSource.ready
             }
 
             VolumeWidget {
-              controls: volumeSource.controls
               screenSettings: screenSettings
             }
 
@@ -142,8 +128,8 @@ Scope {
               screenSettings: screenSettings
               BarWidget {
                 screenSettings: screenSettings
-                frac: rootfsSource.frac
-                barcolor: rootfsSource.barcolor
+                frac: Rootfs.frac
+                barcolor: Rootfs.barcolor
                 barwidth: 4
               }
             }
@@ -153,7 +139,7 @@ Scope {
               screenSettings: screenSettings
               VBarWidget {
                 screenSettings: screenSettings
-                fracs: cpuSource.fracs
+                fracs: Cpu.fracs
               }
             }
 
@@ -162,10 +148,6 @@ Scope {
               screenSettings: screenSettings
               MemBarWidget {
                 screenSettings: screenSettings
-                frac: memorySource.frac
-                rfrac: memorySource.rfrac
-                bfrac: memorySource.bfrac
-                barcolor: memorySource.barcolor
                 barwidth: 10
               }
             }
@@ -173,15 +155,15 @@ Scope {
             Repeater {
               id: battery_repeater
               property var foo: screenSettings // why?
-              model: batterySource.batteries.length
+              model: Battery.batteries.length
               BarWrapWidget {
                 required property int index
                 label: "B"
                 screenSettings: battery_repeater.foo
                 BarWidget {
                   screenSettings: battery_repeater.foo
-                  frac: batterySource.batteries[index].frac
-                  barcolor: batterySource.batteries[index].barcolor
+                  frac: Battery.batteries[index].frac
+                  barcolor: Battery.batteries[index].barcolor
                   barwidth: 4
                 }
               }

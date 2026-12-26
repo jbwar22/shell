@@ -1,8 +1,9 @@
+pragma Singleton
 import Quickshell
 import Quickshell.Io
 import QtQuick
 
-Scope {
+Singleton {
   id: root
   property string frac
   property string barcolor

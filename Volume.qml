@@ -1,8 +1,9 @@
+pragma Singleton
 import Quickshell
 import Quickshell.Services.Pipewire
 import QtQuick
 
-Scope {
+Singleton {
 
   PwObjectTracker {
     objects: Pipewire.defaultAudioSink ? [ Pipewire.defaultAudioSink ] : []

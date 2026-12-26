@@ -4,13 +4,14 @@ import QtQuick.Layouts
 Item {
   id: outer
   required property var screenSettings
-  required property var frac
-  required property var rfrac
-  required property var bfrac
   required property var barwidth
-  property var barcolor: "#FFFFFF"
 
   property var adjWidth: barwidth * screenSettings.wvwidth
+
+  property var frac: Memory.frac
+  property var rfrac: Memory.rfrac
+  property var bfrac: Memory.bfrac
+  property var barcolor: Memory.barcolor
 
   width: adjWidth
 

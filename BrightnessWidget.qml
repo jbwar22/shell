@@ -4,8 +4,8 @@ import QtQuick
 
 Item {
   id: root
-  required property var set
-  required property bool ready
+  property var set: Brightness.set
+  property bool ready: Brightness.ready
   required property var screenSettings
 
   property var dim: false

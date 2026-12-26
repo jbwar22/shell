@@ -2,7 +2,7 @@ import Quickshell
 import Quickshell.Io
 
 Scope {
-  required property var volumeControls
+  property var volumeControls: Volume.controls
 
   IpcHandler {
     id: fooipc

@@ -5,8 +5,9 @@ import QtQuick
 
 Item {
   id: root
-  required property var controls
   required property var screenSettings
+
+  property var controls: Volume.controls
 
   height: root.screenSettings.barHeight
   implicitWidth: twrap.implicitWidth

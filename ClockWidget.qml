@@ -1,7 +1,6 @@
 import QtQuick
 
 Item {
-  required property string time
   required property var screenSettings
 
   height: screenSettings.barHeight
@@ -26,7 +25,7 @@ Item {
 
     Text {
       id: text
-      text: time
+      text: Time.time
 
       color: "#FFFFFF"
       font {

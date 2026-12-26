@@ -1,9 +1,10 @@
+pragma Singleton
 import Quickshell
 import Quickshell.Io
 import QtQuick
 import Quickshell.Services.UPower
 
-Scope {
+Singleton {
   id: root
   property var batteries: UPower.devices.values.filter(x => x.isLaptopBattery).map(battery => {
     return {
