@@ -4,7 +4,7 @@ import Quickshell
 Singleton {
 
   readonly property ScreenSettingsData s1080p: ScreenSettingsData {
-    barHeight: 50
+    barHeight: 20
     fontSize: 13
     leftPadding: 0
     wsWidth: 22
